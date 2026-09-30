@@ -4,10 +4,9 @@ pub fn Data_Foldable_foldrArray(
     init: UnknownType,
     xs: UnknownType,
 ) -> UnknownType {
-    let arr = xs.unwrap_array();
     let mut acc = init;
-    for item in arr.iter().rev() {
-        acc = f(item.clone(), acc);
+    for item in xs.array_iter().rev() {
+        acc = f(item, acc);
     }
     acc
 }
@@ -18,10 +17,9 @@ pub fn Data_Foldable_foldlArray(
     init: UnknownType,
     xs: UnknownType,
 ) -> UnknownType {
-    let arr = xs.unwrap_array();
     let mut acc = init;
-    for item in arr.iter() {
-        acc = f(acc, item.clone());
+    for item in xs.array_iter() {
+        acc = f(acc, item);
     }
     acc
 }
