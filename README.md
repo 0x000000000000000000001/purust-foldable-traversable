@@ -18,12 +18,12 @@ Module documentation is [published on Pursuit](http://pursuit.purescript.org/pac
 
 ## Rust tests
 
-Run `bin/test -c` to rebuild the sibling `purust` compiler, clear this package's
-caches and generate fresh TAST and Rust. `bin/test` skips the compiler rebuild.
-Both use the compiler's local Spago dependency and select the sibling TAST-enabled
-PureScript fork; `PURS=/path/to/purs` overrides that selection.
+Run `./bin/test` to compile and execute the PureScript and Rust FFI test suite
+with `purust` and Cargo. Pass `-c` (`./bin/test -c`) to clear this package's
+`.spago` and `.cache` first, or set `PURUST_BIN=/path/to/purust` to select
+another compiler binary.
 
-`Test.Main` preserves the complete 595-line upstream/Go suite, including its
+`Test.Main` preserves the complete 595-line upstream suite, including its
 20,000-element stack-safety checks, fold and traversal defaults, indexed laws,
 `Bifoldable`, `Bitraversable` and `Foldable1` tests. `Test.Runner` also runs eight
 additional groups covering empty arrays, fold direction, indexed callbacks,
