@@ -4,6 +4,7 @@ pub fn Data_FunctorWithIndex_mapWithIndexArray(
     array: UnknownType,
 ) -> UnknownType {
     match purust_core::IntItems::from(&array) {
+        purust_core::IntItems::Empty => crate::Value::EmptyArray,
         purust_core::IntItems::Ints32(values) => {
             let mut out = Vec::with_capacity(values.len());
             for (index, &value) in values.iter().enumerate() {
